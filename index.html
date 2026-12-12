@@ -11,13 +11,13 @@
 <script type="module" src="https://esm.run/@material/web@2/all.js"></script>
 <style>
 :root{
-  --md-sys-color-primary:#ff5c1a; --md-sys-color-on-primary:#fff;
+  --md-sys-color-primary:#ffb01a; --md-sys-color-on-primary:#fff;
   --md-sys-color-primary-container:#ffdbcd; --md-sys-color-on-primary-container:#3a0d00;
   --md-sys-color-secondary:#5d5d5d; --md-sys-color-tertiary:#ffb01a;
-  --md-sys-color-surface:#11151c; --md-sys-color-surface-dim:#0b0e13;
-  --md-sys-color-surface-bright:#1c2534; --md-sys-color-on-surface:#f2f4f8;
+  --md-sys-color-surface:#0a0a0a; --md-sys-color-surface-dim:#050505;
+  --md-sys-color-surface-bright:#151515; --md-sys-color-on-surface:#f2f4f8;
   --md-sys-color-on-surface-variant:#c3c8d2; --md-sys-color-outline:#8b93a3;
-  --md-sys-color-surface-container:#1a2130; --md-sys-color-surface-container-high:#232d40;
+  --md-sys-color-surface-container:#161616; --md-sys-color-surface-container-high:#212121;
   --md-sys-color-error:#ffb4ab;
   --ease:cubic-bezier(.2,0,0,1);
 }
@@ -25,7 +25,7 @@
 *,*::before,*::after{transition:none!important;animation:none!important}
 .card:hover,.chip:hover,.btn-primary:hover,.btn-ghost:hover,.fab:hover,.fab.show{transform:none!important}
 body{margin:0;font-family:"Roboto Flex","Google Sans Flex",Inter,Roboto,system-ui,sans-serif;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);overflow-x:hidden}
-::selection{background:#ff5c1a;color:#fff}
+::selection{background:#ffb01a;color:#fff}
 /* M3 top app bar */
 .topbar{position:fixed;inset:0 0 auto 0;height:64px;z-index:50;display:flex;align-items:center;gap:12px;padding:0 20px;
   background:color-mix(in srgb,var(--md-sys-color-surface) 78%,transparent);backdrop-filter:blur(18px) saturate(1.4);
@@ -36,24 +36,24 @@ body{margin:0;font-family:"Roboto Flex","Google Sans Flex",Inter,Roboto,system-u
 .topbar nav{margin-left:auto;display:flex;gap:4px}
 .topbar a{color:var(--md-sys-color-on-surface-variant);text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;transition:.25s}
 .topbar a:hover{background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface)}
-#scrollbar-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ffb01a,#ff5c1a,#e63a5f);z-index:60}
+#scrollbar-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ffb01a,#ffb01a,#ff7a00);z-index:60}
 /* Hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;
   background:
     radial-gradient(900px 500px at 50% 0%,rgb(255 140 40/.16),transparent 60%),
-    radial-gradient(700px 420px at 85% 90%,rgb(230 58 95/.12),transparent 60%),
-    linear-gradient(160deg,#11151c,#1c2534 60%,#11151c)}
-.hero .wave{position:absolute;left:0;right:0;bottom:-1px;height:180px;pointer-events:none;opacity:.95}
+    radial-gradient(700px 420px at 85% 90%,rgb(255 122 0/.12),transparent 60%),
+    linear-gradient(160deg,#0a0a0a,#151515 60%,#0a0a0a)}
+.hero .wave{position:absolute;left:0;right:0;bottom:-1px;height:260px;pointer-events:none;opacity:.95}
 .hero-logo{width:190px;height:190px;filter:drop-shadow(0 0 26px rgb(255 120 30/.45));will-change:transform}
 .hero-logo .flame{transform-origin:178px 110px}
 .hero h1{font-size:clamp(56px,11vw,124px);line-height:.95;margin:26px 0 6px;font-weight:900;letter-spacing:.16em;
   background:linear-gradient(92deg,#fff,#ffd9c4 45%,#ffb01a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{font-size:clamp(18px,3.2vw,28px);color:var(--md-sys-color-on-surface-variant);max-width:720px;margin:14px auto 34px;line-height:1.45}
 .actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
-md-filled-button,md-outlined-button{--md-filled-button-container-color:#ff5c1a;--md-filled-button-label-text-font-size:16px;min-height:52px}
+md-filled-button,md-outlined-button{--md-filled-button-container-color:#ffb01a;--md-filled-button-label-text-font-size:16px;min-height:52px}
 .btn-fallback{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;padding:16px 30px;border-radius:999px;transition:.3s var(--ease);position:relative;overflow:hidden}
-.btn-primary{background:#ff5c1a;color:#fff;box-shadow:0 10px 30px rgb(255 92 26/.4)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(255 92 26/.55)}
+.btn-primary{background:#ffb01a;color:#201400;box-shadow:0 10px 30px rgb(255 176 26/.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(255 176 26/.55)}
 .btn-ghost{border:1.5px solid var(--md-sys-color-outline);color:var(--md-sys-color-on-surface)}
 .btn-ghost:hover{background:var(--md-sys-color-surface-container-high);transform:translateY(-3px)}
 .ripple{position:absolute;border-radius:50%;background:rgb(255 255 255/.45);transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none}
@@ -71,25 +71,25 @@ h2{font-size:clamp(36px,6vw,60px);text-align:center;margin:14px 0 16px;font-weig
   transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .45s}
 .card:hover{transform:translateY(-8px) scale(1.015);background:var(--md-sys-color-surface-container-high);box-shadow:0 24px 60px rgb(0 0 0/.45)}
 .card .icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;margin-bottom:20px;
-  background:linear-gradient(140deg,#ffb01a,#ff5c1a 55%,#e63a5f);box-shadow:0 12px 26px rgb(255 92 26/.35)}
+  background:linear-gradient(140deg,#ffb01a,#ffb01a 55%,#ff7a00);box-shadow:0 12px 26px rgb(255 176 26/.35)}
 .card h3{margin:0 0 10px;font-size:23px}
 .card p{margin:0;color:var(--md-sys-color-on-surface-variant);line-height:1.6}
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .chip{padding:11px 20px;border-radius:999px;border:1px solid var(--md-sys-color-outline);color:var(--md-sys-color-on-surface-variant);font-weight:500;transition:.3s}
-.chip:hover{background:#ff5c1a;border-color:#ff5c1a;color:#fff;transform:translateY(-2px)}
+.chip:hover{background:#ffb01a;border-color:#ffb01a;color:#fff;transform:translateY(-2px)}
 /* download */
-.dl{background:linear-gradient(150deg,#ff5c1a,#e63a5f);border-radius:40px;padding:56px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.dl{background:linear-gradient(150deg,#d98e00,#ff7a00);border-radius:40px;padding:56px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
 .dl::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:220px;background:rgb(0 0 0/.18);border-radius:50% 50% 0 0}
 .dl h2{color:#fff;margin-top:0}
 .dl code{display:inline-block;background:rgb(0 0 0/.35);padding:12px 18px;border-radius:14px;font-size:13px;word-break:break-all;margin:18px 0 26px;position:relative;z-index:1}
-.dl md-filled-button{--md-filled-button-container-color:#11151c;--md-filled-button-label-text-color:#fff;position:relative;z-index:1}
-.dl .btn-fallback{background:#11151c;color:#fff;position:relative;z-index:1}
+.dl md-filled-button{--md-filled-button-container-color:#0a0a0a;--md-filled-button-label-text-color:#fff;position:relative;z-index:1}
+.dl .btn-fallback{background:#0a0a0a;color:#fff;position:relative;z-index:1}
 footer{padding:56px 24px 70px;text-align:center;color:var(--md-sys-color-on-surface-variant);border-top:1px solid rgb(255 255 255/.07)}
 footer a{color:#ffb01a;text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
 .fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:18px;border:0;cursor:pointer;z-index:55;
-  background:#ff5c1a;color:#fff;font-size:24px;box-shadow:0 14px 34px rgb(255 92 26/.45);opacity:0;pointer-events:none;transform:translateY(16px) scale(.85);transition:.4s var(--ease)}
+  background:#ffb01a;color:#201400;font-size:24px;box-shadow:0 14px 34px rgb(255 176 26/.45);opacity:0;pointer-events:none;transform:translateY(16px) scale(.85);transition:.4s var(--ease)}
 .fab.show{opacity:1;pointer-events:auto;transform:none}
 .fab:hover{transform:translateY(-3px) scale(1.05)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -112,7 +112,7 @@ footer a:hover{text-decoration:underline}
     <svg class="hero-logo" id="heroLogo" viewBox="0 0 256 256" role="img" aria-label="FerOS — знак с boot-анимации">
       <defs>
         <linearGradient id="flameG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffb01a"/><stop offset=".55" stop-color="#ff5c1a"/><stop offset="1" stop-color="#e63a5f"/>
+          <stop offset="0" stop-color="#ffb01a"/><stop offset=".55" stop-color="#ffb01a"/><stop offset="1" stop-color="#ff7a00"/>
         </linearGradient>
       </defs>
       <g fill="url(#flameG)">
@@ -128,12 +128,12 @@ footer a:hover{text-decoration:underline}
       <a class="btn-fallback btn-primary ripple-host" href="#download">Скачать FerOS Desktop</a>
       <a class="btn-fallback btn-ghost ripple-host" href="https://github.com/fere228Github" target="_blank" rel="noopener">Мои репозитории</a>
     </div>
-    <svg class="wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="wave" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#ffb01a"/><stop offset=".55" stop-color="#ff5c1a"/><stop offset="1" stop-color="#e63a5f"/>
+        <stop offset="0" stop-color="#ffb01a"/><stop offset=".55" stop-color="#ffb01a"/><stop offset="1" stop-color="#ff7a00"/>
       </linearGradient></defs>
-      <path d="M0 120 C 360 40, 1080 180, 1440 90 L1440 180 L0 180 Z" fill="url(#wg)"/>
-      <path d="M0 145 C 400 80, 1040 195, 1440 125 L1440 180 L0 180 Z" fill="#0b0e13" opacity=".65"/>
+      <path d="M0 150 C 300 30, 700 210, 1080 120 C 1260 85, 1360 95, 1440 70 L1440 260 L0 260 Z" fill="url(#wg)"/>
+      <path d="M0 185 C 340 95, 760 235, 1120 160 C 1280 130, 1370 140, 1440 120 L1440 260 L0 260 Z" fill="#050505" opacity=".65"/>
     </svg>
   </div>
 
@@ -185,9 +185,9 @@ footer a:hover{text-decoration:underline}
     <p class="kicker reveal">Зачем FerOS</p>
     <h2 class="reveal" style="--i:1;font-size:clamp(30px,5vw,52px);line-height:1.25;max-width:900px;margin-left:auto;margin-right:auto">
       FerOS оптимизирована и создана из желания:<br>
-      <span style="background:linear-gradient(92deg,#ffb01a,#ff5c1a);-webkit-background-clip:text;background-clip:text;color:transparent">скорость без лишнего</span>
+      <span style="background:linear-gradient(92deg,#ffb01a,#ffb01a);-webkit-background-clip:text;background-clip:text;color:transparent">скорость без лишнего</span>
       и
-      <span style="background:linear-gradient(92deg,#ffb01a,#ff5c1a);-webkit-background-clip:text;background-clip:text;color:transparent">анонимность без компромиссов</span>
+      <span style="background:linear-gradient(92deg,#ffb01a,#ffb01a);-webkit-background-clip:text;background-clip:text;color:transparent">анонимность без компромиссов</span>
     </h2>
     <p class="lead reveal" style="--i:2;max-width:780px">
       Никакой телеметрии, никакого мусора в автозагрузке, ничего лишнего между тобой и машиной:
