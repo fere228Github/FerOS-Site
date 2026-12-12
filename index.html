@@ -3,262 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FerOS — семейство систем</title>
-<meta name="description" content="FerOS — единая экосистема: Android и Desktop. Анонимность, игры, Android- и Windows-приложения из коробки.">
+<title>FerOS — твоё будущее на Android и ПК</title>
+<meta name="description" content="FerOS — семейство систем: Android и Desktop. Оптимизация, анонимность, игры и единая экосистема без облака.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex,Roboto+Flex,Inter:wght@400;500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="module" src="https://esm.run/@material/web@2/all.js"></script>
 <style>
 :root{
-  --md-sys-color-primary:#ffb01a; --md-sys-color-on-primary:#fff;
-  --md-sys-color-primary-container:#ffdbcd; --md-sys-color-on-primary-container:#3a0d00;
-  --md-sys-color-secondary:#5d5d5d; --md-sys-color-tertiary:#ffb01a;
-  --md-sys-color-surface:#0a0a0a; --md-sys-color-surface-dim:#050505;
-  --md-sys-color-surface-bright:#151515; --md-sys-color-on-surface:#f2f4f8;
-  --md-sys-color-on-surface-variant:#c3c8d2; --md-sys-color-outline:#8b93a3;
-  --md-sys-color-surface-container:#161616; --md-sys-color-surface-container-high:#212121;
-  --md-sys-color-error:#ffb4ab;
+  --md-primary:#ffb01a; --md-on-primary:#201400;
+  --md-surface:#0a0a0a; --md-on-surface:#f5f1e6; --md-on-variant:#b8b2a3;
+  --md-container:#161616; --md-container-high:#212121; --md-outline:#6b675c;
   --ease:cubic-bezier(.2,0,0,1);
 }
-*{box-sizing:border-box} html{scroll-behavior:auto}
-*,*::before,*::after{transition:none!important;animation:none!important}
-.card:hover,.chip:hover,.btn-primary:hover,.btn-ghost:hover,.fab:hover,.fab.show{transform:none!important}
-body{margin:0;font-family:"Roboto Flex","Google Sans Flex",Inter,Roboto,system-ui,sans-serif;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);overflow-x:hidden}
-::selection{background:#ffb01a;color:#fff}
-/* M3 top app bar */
-.topbar{position:fixed;inset:0 0 auto 0;height:64px;z-index:50;display:flex;align-items:center;gap:12px;padding:0 20px;
-  background:color-mix(in srgb,var(--md-sys-color-surface) 78%,transparent);backdrop-filter:blur(18px) saturate(1.4);
-  transition:box-shadow .3s var(--ease)}
-.topbar.scrolled{box-shadow:0 6px 24px rgb(0 0 0/.35)}
-.topbar .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:20px}
-.topbar img{width:34px;height:34px}
-.topbar nav{margin-left:auto;display:flex;gap:4px}
-.topbar a{color:var(--md-sys-color-on-surface-variant);text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;transition:.25s}
-.topbar a:hover{background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface)}
-#scrollbar-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ffb01a,#ffb01a,#ff7a00);z-index:60}
-/* Hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;
-  background:
-    radial-gradient(900px 500px at 50% 0%,rgb(255 140 40/.16),transparent 60%),
-    radial-gradient(700px 420px at 85% 90%,rgb(255 122 0/.12),transparent 60%),
-    linear-gradient(160deg,#0a0a0a,#151515 60%,#0a0a0a)}
-.hero .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:260px;display:block;pointer-events:none;opacity:.95}
-.hero-logo{width:190px;height:190px;filter:drop-shadow(0 0 26px rgb(255 120 30/.45));will-change:transform}
-.hero-logo .flame{transform-origin:178px 110px}
-.hero h1{font-size:clamp(56px,11vw,124px);line-height:.95;margin:26px 0 6px;font-weight:900;letter-spacing:.16em;
-  background:linear-gradient(92deg,#fff,#ffd9c4 45%,#ffb01a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{font-size:clamp(18px,3.2vw,28px);color:var(--md-sys-color-on-surface-variant);max-width:720px;margin:14px auto 34px;line-height:1.45}
-.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
-md-filled-button,md-outlined-button{--md-filled-button-container-color:#ffb01a;--md-filled-button-label-text-font-size:16px;min-height:52px}
-.btn-fallback{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;padding:16px 30px;border-radius:999px;transition:.3s var(--ease);position:relative;overflow:hidden}
-.btn-primary{background:#ffb01a;color:#201400;box-shadow:0 10px 30px rgb(255 176 26/.4)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(255 176 26/.55)}
-.btn-ghost{border:1.5px solid var(--md-sys-color-outline);color:var(--md-sys-color-on-surface)}
-.btn-ghost:hover{background:var(--md-sys-color-surface-container-high);transform:translateY(-3px)}
-.ripple{position:absolute;border-radius:50%;background:rgb(255 255 255/.45);transform:scale(0);animation:rip .6s var(--ease) forwards;pointer-events:none}
-@keyframes rip{to{transform:scale(3);opacity:0}}
-/* Sections + scroll reveal */
-section{padding:110px 24px;max-width:1180px;margin:0 auto}
-.kicker{color:#ffb01a;font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:13px;text-align:center}
-h2{font-size:clamp(36px,6vw,60px);text-align:center;margin:14px 0 16px;font-weight:900;letter-spacing:-.01em}
-.lead{text-align:center;color:var(--md-sys-color-on-surface-variant);font-size:19px;max-width:680px;margin:0 auto 54px;line-height:1.55}
-.reveal{opacity:1;transform:none}
-.reveal.in{opacity:1;transform:none}
-/* M3 cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-.card{background:var(--md-sys-color-surface-container);border:1px solid rgb(255 255 255/.06);border-radius:28px;padding:34px 30px;
-  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .45s}
-.card:hover{transform:translateY(-8px) scale(1.015);background:var(--md-sys-color-surface-container-high);box-shadow:0 24px 60px rgb(0 0 0/.45)}
-.card .icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;margin-bottom:20px;
-  background:linear-gradient(140deg,#ffb01a,#ffb01a 55%,#ff7a00);box-shadow:0 12px 26px rgb(255 176 26/.35)}
-.card h3{margin:0 0 10px;font-size:23px}
-.card p{margin:0;color:var(--md-sys-color-on-surface-variant);line-height:1.6}
-/* chips */
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.chip{padding:11px 20px;border-radius:999px;border:1px solid var(--md-sys-color-outline);color:var(--md-sys-color-on-surface-variant);font-weight:500;transition:.3s}
-.chip:hover{background:#ffb01a;border-color:#ffb01a;color:#fff;transform:translateY(-2px)}
-/* download */
-.dl{background:linear-gradient(150deg,#d98e00,#ff7a00);border-radius:40px;padding:56px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
-.dl::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:220px;background:rgb(0 0 0/.18);border-radius:50% 50% 0 0}
+*{box-sizing:border-box;transition:none!important;animation:none!important}
+html{scroll-behavior:auto}
+body{margin:0;font-family:"Roboto Flex","Google Sans Flex",Inter,Roboto,system-ui,sans-serif;background:var(--md-surface);color:var(--md-on-surface);overflow-x:hidden}
+::selection{background:#ffb01a;color:#201400}
+a{color:#ffb01a}
+/* Promo strip (как верхняя плашка на android.com) */
+.promo{background:linear-gradient(90deg,#ffb01a,#ff9500);color:#201400;text-align:center;font-weight:600;font-size:14px;padding:10px 16px}
+.promo a{color:#201400;text-decoration:underline}
+/* Minimal top nav */
+.topnav{position:sticky;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:8px;padding:0 20px;
+  background:color-mix(in srgb,var(--md-surface) 86%,transparent);backdrop-filter:blur(16px)}
+.topnav .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.1em;font-size:19px;color:var(--md-on-surface);text-decoration:none;margin-right:18px}
+.topnav .brand img{width:32px;height:32px}
+.topnav nav{display:flex;gap:2px}
+.topnav nav a{color:var(--md-on-variant);text-decoration:none;font-weight:500;font-size:15px;padding:9px 14px;border-radius:999px}
+.topnav nav a:hover{background:var(--md-container-high);color:var(--md-on-surface)}
+.topnav .cta{margin-left:auto}
+/* Buttons (M3 pill) */
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 26px;border-radius:999px;border:0;cursor:pointer}
+.btn-filled{background:#ffb01a;color:#201400}
+.btn-filled:hover{background:#ffc14d}
+.btn-outlined{border:1.5px solid var(--md-outline);color:var(--md-on-surface);background:transparent}
+.btn-outlined:hover{background:var(--md-container-high)}
+md-filled-button{--md-filled-button-container-color:#ffb01a;--md-filled-button-label-text-color:#201400}
+md-outlined-button{--md-outlined-button-label-text-color:#f5f1e6;--md-outlined-button-outline-color:#6b675c}
+/* Hero: android.com style — big sentence headline, sub, two pills, device visual */
+.hero{position:relative;text-align:center;padding:84px 24px 0;overflow:hidden;
+  background:radial-gradient(1000px 560px at 50% -10%,rgb(255 176 26/.14),transparent 60%),
+             linear-gradient(180deg,#050505,#0a0a0a 55%)}
+.hero h1{font-size:clamp(44px,7.5vw,88px);line-height:1.04;font-weight:900;letter-spacing:-.02em;max-width:1000px;margin:18px auto 20px}
+.hero h1 .yl{color:#ffb01a}
+.hero p{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:var(--md-on-variant);max-width:680px;margin:0 auto 32px}
+.hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+/* CSS device mockups: phone + desktop */
+.devices{display:flex;justify-content:center;align-items:flex-end;gap:28px;flex-wrap:wrap;position:relative;z-index:2}
+.phone{width:230px;height:470px;border-radius:44px;background:#000;border:10px solid #2b2b2b;box-shadow:0 40px 90px rgb(0 0 0/.65),0 0 0 2px #3d3d3d inset;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;flex:none}
+.phone img{width:110px;height:110px}
+.phone .lbl{font-weight:700;letter-spacing:.2em;color:#ffb01a;font-size:14px}
+.phone .sub{color:var(--md-on-variant);font-size:13px;padding:0 26px;text-align:center;line-height:1.5}
+.monitor{width:min(640px,92vw)}
+.screen{border-radius:22px;border:10px solid #2b2b2b;background:linear-gradient(160deg,#151515,#0a0a0a);box-shadow:0 40px 90px rgb(0 0 0/.65),0 0 0 2px #3d3d3d inset;
+  padding:38px 34px;text-align:left}
+.screen .row{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.screen .row img{width:52px;height:52px}
+.screen h3{margin:0;font-size:26px}
+.screen .bar{height:12px;border-radius:999px;background:#2b2b2b;margin:12px 0}
+.screen .bar.y{background:#ffb01a;width:62%}
+.screen .bar.s{width:84%}.screen .bar.xs{width:44%}
+.stand{width:150px;height:16px;background:#2b2b2b;margin:0 auto;border-radius:0 0 14px 14px}
+.base{width:300px;height:12px;background:#222;margin:0 auto;border-radius:999px}
+.hero .wave{position:relative;display:block;width:100%;height:120px;margin-top:-70px;z-index:1}
+/* Sections */
+.wrap{max-width:1240px;margin:0 auto;padding:96px 24px}
+h2{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.015em;line-height:1.12;margin:0 0 16px}
+.lead{color:var(--md-on-variant);font-size:19px;line-height:1.6;max-width:700px;margin:0 0 48px}
+/* android.com style feature tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.tile{background:var(--md-container);border-radius:32px;overflow:hidden}
+.tile .art{height:210px;display:grid;place-items:center;font-size:76px}
+.tile .body{padding:26px 28px 30px}
+.tile h3{margin:0 0 8px;font-size:24px;letter-spacing:-.01em}
+.tile p{margin:0 0 18px;color:var(--md-on-variant);line-height:1.55}
+.tile a{font-weight:700;text-decoration:none}
+.tile a:hover{text-decoration:underline}
+.a1{background:radial-gradient(420px 220px at 30% 20%,rgb(255 176 26/.5),transparent 65%),#1a1503}
+.a2{background:radial-gradient(420px 220px at 70% 20%,rgb(255 122 0/.45),transparent 65%),#171006}
+.a3{background:radial-gradient(420px 220px at 50% 20%,rgb(255 176 26/.35),transparent 65%),#101010}
+.a4{background:radial-gradient(420px 220px at 80% 30%,rgb(255 176 26/.4),transparent 65%),#141003}
+.a5{background:radial-gradient(420px 220px at 20% 30%,rgb(255 190 60/.4),transparent 65%),#121212}
+.a6{background:radial-gradient(420px 220px at 60% 10%,rgb(255 150 20/.45),transparent 65%),#181106}
+/* Ecosystem band */
+.eco{background:var(--md-container);border-radius:40px;padding:56px clamp(24px,6vw,72px);display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eco .sync{display:flex;align-items:center;justify-content:center;gap:18px;font-size:56px}
+.eco .sync .dev{text-align:center}
+.eco .sync .dev small{display:block;font-size:14px;color:var(--md-on-variant);margin-top:8px;letter-spacing:.14em;font-weight:700}
+.eco .arrow{color:#ffb01a;font-size:40px}
+@media(max-width:820px){.eco{grid-template-columns:1fr}}
+/* Download band */
+.dl{background:linear-gradient(135deg,#d98e00,#ff7a00);border-radius:40px;padding:64px 32px;text-align:center;color:#fff}
 .dl h2{color:#fff;margin-top:0}
-.dl code{display:inline-block;background:rgb(0 0 0/.35);padding:12px 18px;border-radius:14px;font-size:13px;word-break:break-all;margin:18px 0 26px;position:relative;z-index:1}
-.dl md-filled-button{--md-filled-button-container-color:#0a0a0a;--md-filled-button-label-text-color:#fff;position:relative;z-index:1}
-.dl .btn-fallback{background:#0a0a0a;color:#fff;position:relative;z-index:1}
-footer{padding:56px 24px 70px;text-align:center;color:var(--md-sys-color-on-surface-variant);border-top:1px solid rgb(255 255 255/.07)}
-footer a{color:#ffb01a;text-decoration:none;font-weight:600}
-footer a:hover{text-decoration:underline}
-.fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:18px;border:0;cursor:pointer;z-index:55;
-  background:#ffb01a;color:#201400;font-size:24px;box-shadow:0 14px 34px rgb(255 176 26/.45);opacity:0;pointer-events:none;transform:translateY(16px) scale(.85);transition:.4s var(--ease)}
-.fab.show{opacity:1;pointer-events:auto;transform:none}
-.fab:hover{transform:translateY(-3px) scale(1.05)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.dl p{color:#fff3d6;font-size:18px;max-width:640px;margin:0 auto 22px;line-height:1.55}
+.dl code{display:inline-block;background:rgb(0 0 0/.35);padding:12px 18px;border-radius:14px;font-size:13px;word-break:break-all;margin-bottom:28px}
+.dl .btn{background:#111;color:#ffb01a;border-radius:999px}
+/* Footer columns (android.com style) */
+footer{border-top:1px solid rgb(255 255 255/.08);padding:64px 24px 44px}
+.foot-cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:36px}
+.foot-cols h4{margin:0 0 16px;font-size:15px;color:var(--md-on-surface)}
+.foot-cols a{display:block;color:var(--md-on-variant);text-decoration:none;margin:0 0 11px;font-size:15px}
+.foot-cols a:hover{color:#ffb01a;text-decoration:underline}
+.foot-bottom{max-width:1240px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgb(255 255 255/.07);display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--md-on-variant);font-size:14px}
+.foot-bottom img{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div id="scrollbar-progress"></div>
 
-<header class="topbar" id="topbar">
-  <div class="brand"><img src="assets/logo.svg" alt="FerOS">FEROS</div>
+<div class="promo">FerOS Desktop 1.0 уже доступен — <a href="#download">скачай образ</a> и поставь за 10 минут</div>
+
+<header class="topnav">
+  <a class="brand" href="#"><img src="assets/logo.svg" alt="FerOS">FEROS</a>
   <nav>
-    <a href="#family">Семейство</a><a href="#features">Возможности</a><a href="#download">Скачать</a>
-    <a href="https://github.com/fere228Github/FerOS" target="_blank" rel="noopener">GitHub</a>
+    <a href="#family">Семейство</a>
+    <a href="#features">Возможности</a>
+    <a href="#ecosystem">Экосистема</a>
+    <a href="#download">Скачать</a>
   </nav>
+  <span class="cta"><a class="btn btn-filled" href="https://github.com/fere228Github/FerOS-Desktop/releases/tag/v1.0" target="_blank" rel="noopener">GitHub</a></span>
 </header>
 
 <main>
   <!-- HERO -->
-  <div class="hero" id="hero">
-    <svg class="hero-logo" id="heroLogo" viewBox="0 0 256 256" role="img" aria-label="FerOS — знак с boot-анимации">
-      <defs>
-        <linearGradient id="flameG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffb01a"/><stop offset=".55" stop-color="#ffb01a"/><stop offset="1" stop-color="#ff7a00"/>
-        </linearGradient>
-      </defs>
-      <g fill="url(#flameG)">
-        <rect x="62" y="40" width="34" height="176" rx="7"/>
-        <rect x="62" y="40" width="118" height="32" rx="7"/>
-        <rect x="62" y="108" width="84" height="27" rx="7"/>
-      </g>
-      <path class="flame" d="M180 40 C166 63 156 75 156 91 C156 107 168 117 180 110 C192 103 197 89 192 73 C189 63 185 51 180 40 Z" fill="#ffb01a"/>
-    </svg>
-    <h1>FEROS</h1>
-    <p class="sub">Единая экосистема: Android и Desktop под одним брендом. Анонимность, игры и приложения из коробки — с телефона до ПК.</p>
+  <div class="hero">
+    <h1>Твоё будущее —<br>на <span class="yl">FerOS</span>.</h1>
+    <p>Одна экосистема для телефона и компьютера: оптимизация, анонимность и приложения из коробки. Быстро, приватно и без лишнего.</p>
     <div class="actions">
-      <a class="btn-fallback btn-primary ripple-host" href="#download">Скачать FerOS Desktop</a>
-      <a class="btn-fallback btn-ghost ripple-host" href="https://github.com/fere228Github" target="_blank" rel="noopener">Мои репозитории</a>
+      <a class="btn btn-filled" href="#download">Скачать FerOS Desktop</a>
+      <a class="btn btn-outlined" href="#family">Познакомиться с семейством</a>
+    </div>
+    <div class="devices">
+      <div class="phone">
+        <img src="assets/logo.svg" alt="FerOS Android">
+        <div class="lbl">FEROS ANDROID</div>
+        <div class="sub">Телефон без лишнего: де-Googled база и NetHunter Lite</div>
+      </div>
+      <div class="monitor">
+        <div class="screen">
+          <div class="row"><img src="assets/logo.svg" alt="FerOS Desktop"><h3>FerOS Desktop</h3></div>
+          <div class="bar y"></div><div class="bar s"></div><div class="bar xs"></div><div class="bar s"></div><div class="bar y"></div>
+        </div>
+        <div class="stand"></div><div class="base"></div>
+      </div>
     </div>
     <svg class="wave" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#ffb01a"/><stop offset=".55" stop-color="#ffb01a"/><stop offset="1" stop-color="#ff7a00"/>
+        <stop offset="0" stop-color="#ffb01a"/><stop offset="1" stop-color="#ff7a00"/>
       </linearGradient></defs>
       <path d="M0 150 C 300 30, 700 210, 1080 120 C 1260 85, 1360 95, 1440 70 L1440 260 L0 260 Z" fill="url(#wg)"/>
-      <path d="M0 185 C 340 95, 760 235, 1120 160 C 1280 130, 1370 140, 1440 120 L1440 260 L0 260 Z" fill="#050505" opacity=".65"/>
+      <path d="M0 185 C 340 95, 760 235, 1120 160 C 1280 130, 1370 140, 1440 120 L1440 260 L0 260 Z" fill="#050505" opacity=".72"/>
     </svg>
   </div>
 
   <!-- FAMILY -->
-  <section id="family">
-    <p class="kicker reveal">Семейство FerOS</p>
-    <h2 class="reveal" style="--i:1">Одна система — два мира</h2>
-    <p class="lead reveal" style="--i:2">Телефон и компьютер под одним именем, одним логотипом и одним подходом: свободно, приватно, без облака.</p>
-    <div class="grid">
-      <article class="card reveal" style="--i:1">
-        <div class="icon">📱</div>
-        <h3>FerOS Android</h3>
-        <p>Кастомная система для Xiaomi Redmi Note 5A: де-Googled база, встроенный NetHunter Lite и собственная экосистема синхронизации телефон ↔ телефон ↔ ПК без облака.</p>
+  <div class="wrap" id="family">
+    <h2>Семейство FerOS —<br>телефон и ПК вместе.</h2>
+    <p class="lead">Один бренд, один логотип, один подход: свободно, приватно, без облака. Android и Desktop работают как одна система.</p>
+    <div class="tiles">
+      <article class="tile">
+        <div class="art a1">📱</div>
+        <div class="body"><h3>FerOS Android</h3><p>Кастомная система для Redmi Note 5A: чистый де-Googled образ, встроенный NetHunter Lite и синхронизация без облака.</p><a href="https://github.com/fere228Github/FerOS" target="_blank" rel="noopener">Смотреть репозиторий →</a></div>
       </article>
-      <article class="card reveal" style="--i:2">
-        <div class="icon">💻</div>
-        <h3>FerOS Desktop</h3>
-        <p>Debian 13 с собственным установщиком Calamares, логотипом и загрузчиком: Tor/I2P из коробки, игры и Android-приложения прямо на рабочем столе.</p>
+      <article class="tile">
+        <div class="art a2">💻</div>
+        <div class="body"><h3>FerOS Desktop</h3><p>Debian 13 с собственным установщиком Calamares, логотипом и загрузчиком: анонимность и игры из коробки.</p><a href="#download">Скачать образ →</a></div>
       </article>
-      <article class="card reveal" style="--i:3">
-        <div class="icon">🔥</div>
-        <h3>Общий ДНК</h3>
-        <p>Один знак F-пламени, Material-стилистика, минимум телеметрии и максимум контроля — на телефоне и на десктопе одинаково.</p>
+      <article class="tile">
+        <div class="art a3">🔥</div>
+        <div class="body"><h3>Общий знак</h3><p>F-пламя — один визуальный код семейства: от boot-анимации до иконки приложения.</p><a href="#ecosystem">Как это устроено →</a></div>
       </article>
     </div>
-  </section>
+  </div>
 
   <!-- FEATURES -->
-  <section id="features">
-    <p class="kicker reveal">FerOS Desktop</p>
-    <h2 class="reveal" style="--i:1">Из коробки</h2>
-    <p class="lead reveal" style="--i:2">Поставил с флешки — работает. Без поиска драйверов, репозиториев и инструкций с форумов.</p>
-    <div class="grid">
-      <article class="card reveal" style="--i:1"><div class="icon">🕵️</div><h3>Анонимность</h3><p>Tor и I2P, случайные hostname и MAC при каждой загрузке, файрвол с запрещённым исходящим трафиком по умолчанию.</p></article>
-      <article class="card reveal" style="--i:2"><div class="icon">🎮</div><h3>Игры</h3><p>Steam нативно, Lutris, Wine и Gamescope, MangoHud и GameMode. Windows-игры запускаются без танцев с бубном.</p></article>
-      <article class="card reveal" style="--i:3"><div class="icon">🤖</div><h3>Android-приложения</h3><p>Waydroid: APK-приложения живут на рабочем столе рядом с нативными. Образ Android подтягивается при первом входе.</p></article>
-      <article class="card reveal" style="--i:4"><div class="icon">✈️</div><h3>Telegram</h3><p>Telegram Desktop и встроенный MTProto-прокси на FakeTLS — свой прокси для своих же устройств, порт 443.</p></article>
-      <article class="card reveal" style="--i:5"><div class="icon">🎨</div><h3>Material-стиль</h3><p>GNOME с libadwaita: оранжевый акцент, тёмная схема, Papirus-иконки. Листается как Material You на новом Android.</p></article>
-      <article class="card reveal" style="--i:6"><div class="icon">🔒</div><h3>Свой установщик</h3><p>Calamares под брендом FerOS, с собственным логотипом, загрузчиком и boot-анимацией в фирменном пламени.</p></article>
+  <div class="wrap" id="features" style="padding-top:0">
+    <h2>У FerOS есть все must-have —<br>и ничего лишнего.</h2>
+    <p class="lead">Поставил с флешки — работает. Без поиска драйверов, репозиториев и инструкций с форумов.</p>
+    <div class="tiles">
+      <article class="tile"><div class="art a4">🕵️</div><div class="body"><h3>Анонимность</h3><p>Tor и I2P, случайные hostname и MAC при каждой загрузке, файрвол с запрещённым исходящим трафиком по умолчанию.</p><a href="#download">Подробнее →</a></div></article>
+      <article class="tile"><div class="art a5">🎮</div><div class="body"><h3>Игры</h3><p>Steam нативно, Lutris, Wine и Gamescope, MangoHud и GameMode. Windows-игры — без танцев с бубном.</p><a href="#download">Подробнее →</a></div></article>
+      <article class="tile"><div class="art a6">🤖</div><div class="body"><h3>Android-приложения</h3><p>Waydroid: APK-приложения живут на рабочем столе рядом с нативными. Образ Android — при первом входе.</p><a href="#download">Подробнее →</a></div></article>
+      <article class="tile"><div class="art a1">✈️</div><div class="body"><h3>Telegram</h3><p>Telegram Desktop и встроенный MTProto-прокси на FakeTLS: свой прокси для своих устройств на порту 443.</p><a href="#download">Подробнее →</a></div></article>
+      <article class="tile"><div class="art a2">🎨</div><div class="body"><h3>Material-стиль</h3><p>GNOME с libadwaita: жёлтый акцент, тёмная схема, Papirus-иконки. Листается как Material You на новом Android.</p><a href="#download">Подробнее →</a></div></article>
+      <article class="tile"><div class="art a3">⚡</div><div class="body"><h3>Оптимизация</h3><p>Никакой телеметрии, никакого мусора в автозагрузке: быстрая загрузка и ничего лишнего между тобой и машиной.</p><a href="#download">Подробнее →</a></div></article>
     </div>
-    <div class="chips reveal" style="--i:3;margin-top:44px" aria-label="Стек">
-      <span class="chip">Debian 13</span><span class="chip">Calamares</span><span class="chip">Waydroid</span><span class="chip">WineHQ</span>
-      <span class="chip">Steam</span><span class="chip">Tor</span><span class="chip">I2P</span><span class="chip">MTProto</span><span class="chip">GNOME 48</span>
-    </div>
-  </section>
+  </div>
 
-  <!-- IDEA -->
-  <section id="idea" style="text-align:center">
-    <p class="kicker reveal">Зачем FerOS</p>
-    <h2 class="reveal" style="--i:1;font-size:clamp(30px,5vw,52px);line-height:1.25;max-width:900px;margin-left:auto;margin-right:auto">
-      FerOS оптимизирована и создана из желания:<br>
-      <span style="background:linear-gradient(92deg,#ffb01a,#ffb01a);-webkit-background-clip:text;background-clip:text;color:transparent">скорость без лишнего</span>
-      и
-      <span style="background:linear-gradient(92deg,#ffb01a,#ffb01a);-webkit-background-clip:text;background-clip:text;color:transparent">анонимность без компромиссов</span>
-    </h2>
-    <p class="lead reveal" style="--i:2;max-width:780px">
-      Никакой телеметрии, никакого мусора в автозагрузке, ничего лишнего между тобой и машиной:
-      быстрая загрузка, лёгкая система, приватная сеть из коробки.
-      И всё это — часть единой экосистемы FerOS: Android и Desktop работают вместе,
-      без облака и без посторонних серверов.
-    </p>
-    <div class="chips reveal" style="--i:3">
-      <span class="chip">⚡ Оптимизация</span>
-      <span class="chip">🕵️ Анонимность</span>
-      <span class="chip">📱💻 Экосистема семейства</span>
-      <span class="chip">☁️🚫 Без облака</span>
+  <!-- ECOSYSTEM -->
+  <div class="wrap" id="ecosystem" style="padding-top:0">
+    <div class="eco">
+      <div>
+        <h2 style="font-size:clamp(30px,4vw,46px)">Работа с экосистемой семейства</h2>
+        <p class="lead" style="margin-bottom:26px">FerOS создана из желания оптимизации и анонимности — и из идеи, что телефон и компьютер должны быть одной системой, а не двумя островами.</p>
+        <p style="color:var(--md-on-variant);line-height:1.65;margin:0 0 30px">Передача файлов и синхронизация телефон ↔ ПК без облака, общий стиль и общий подход к приватности. Твои данные остаются у тебя.</p>
+        <a class="btn btn-filled" href="https://github.com/fere228Github" target="_blank" rel="noopener">Все репозитории FerOS</a>
+      </div>
+      <div class="sync">
+        <div class="dev">📱<small>ANDROID</small></div>
+        <div class="arrow">⇄</div>
+        <div class="dev">💻<small>DESKTOP</small></div>
+      </div>
     </div>
-  </section>
+  </div>
 
   <!-- DOWNLOAD -->
-  <section id="download">
-    <div class="dl reveal">
-      <h2>FerOS Desktop 1.0</h2>
-      <p style="position:relative;z-index:1;font-size:18px">Live-образ amd64, 2.8 ГБ. USB ≥ 4 ГБ, диск от 12 ГБ (лучше 25+), UEFI или BIOS.</p>
+  <div class="wrap" id="download" style="padding-top:0">
+    <div class="dl">
+      <h2>Скачай свой FerOS.</h2>
+      <p>Live-образ amd64, 2.8 ГБ. USB от 4 ГБ, диск от 12 ГБ (лучше 25+), RAM от 4 ГБ. UEFI или BIOS.</p>
       <code>SHA256 db442b1f334017a7b6cdbf3200516231d8700def77fdc5525924aa56bdf41aa3</code><br>
-      <a class="btn-fallback ripple-host" href="https://github.com/fere228Github/FerOS-Desktop/releases/tag/v1.0" target="_blank" rel="noopener">Скачать FerOS Desktop 1.0 — GitHub Release</a>
+      <a class="btn" href="https://github.com/fere228Github/FerOS-Desktop/releases/tag/v1.0" target="_blank" rel="noopener">Скачать FerOS Desktop 1.0 — GitHub Release</a>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
-  <img src="assets/logo.svg" alt="FerOS" style="width:44px;height:44px;opacity:.9">
-  <p><strong style="color:var(--md-sys-color-on-surface)">FerOS</strong> — семейство систем. Android + Desktop.</p>
-  <p>
-    <a href="https://github.com/fere228Github/FerOS" target="_blank" rel="noopener">github.com/fere228Github/FerOS</a> ·
-    <a href="https://github.com/fere228Github" target="_blank" rel="noopener">все репозитории</a>
-  </p>
-  <p style="font-size:13px;opacity:.7">Debian, Calamares, Tor, I2P, Wine, Waydroid — по своим лицензиям. Брендинг FerOS — MIT.</p>
+  <div class="foot-cols">
+    <div>
+      <h4>Семейство</h4>
+      <a href="#family">FerOS Android</a><a href="#family">FerOS Desktop</a><a href="#ecosystem">Экосистема</a>
+    </div>
+    <div>
+      <h4>Система</h4>
+      <a href="#features">Анонимность</a><a href="#features">Игры</a><a href="#features">Waydroid и Wine</a><a href="#download">Скачать</a>
+    </div>
+    <div>
+      <h4>Код</h4>
+      <a href="https://github.com/fere228Github/FerOS" target="_blank" rel="noopener">FerOS (Android)</a>
+      <a href="https://github.com/fere228Github/FerOS-Desktop" target="_blank" rel="noopener">FerOS-Desktop</a>
+      <a href="https://github.com/fere228Github/FerOS-Desktop/releases/tag/v1.0" target="_blank" rel="noopener">Релиз 1.0</a>
+    </div>
+    <div>
+      <h4>Сообщество</h4>
+      <a href="https://github.com/fere228Github" target="_blank" rel="noopener">GitHub профиль</a>
+      <a href="https://fere228github.github.io/FerOS-Site/" target="_blank" rel="noopener">Этот сайт</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <img src="assets/logo.svg" alt="FerOS">
+    <span><strong style="color:var(--md-on-surface)">FerOS</strong> — семейство систем. Android + Desktop.</span>
+    <span style="margin-left:auto">Debian, Calamares, Tor, I2P, Wine, Waydroid — по своим лицензиям. Брендинг FerOS — MIT.</span>
+  </div>
 </footer>
 
-<button class="fab" id="fab" aria-label="Наверх" title="Наверх">↑</button>
-
-<script>
-// Scroll-reveal: карточки всплывают по мере листания
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-// Страховка: показать всё, что попало в кадр, даже если observer не сработал
-function revealVisible(){
-  document.querySelectorAll('.reveal:not(.in)').forEach(el => {
-    if (el.getBoundingClientRect().top < innerHeight * 0.94) el.classList.add('in');
-  });
-}
-revealVisible();
-addEventListener('load', revealVisible);
-setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')), 4000);
-
-// Прогресс скролла + тень app bar + параллакс логотипа в hero
-const bar = document.getElementById('scrollbar-progress');
-const top = document.getElementById('topbar');
-const logo = document.getElementById('heroLogo');
-const fab = document.getElementById('fab');
-let ticking = false;
-addEventListener('scroll', () => {
-  if (ticking) return; ticking = true;
-  requestAnimationFrame(() => {
-    const y = scrollY;
-    top.classList.toggle('scrolled', y > 8);
-    fab.classList.toggle('show', y > 600);
-    revealVisible();
-    ticking = false;
-  });
-}, { passive: true });
-fab.onclick = () => scrollTo({ top: 0, behavior: 'instant' });
-</script>
 </body>
 </html>
